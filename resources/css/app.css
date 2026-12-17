@@ -33,6 +33,89 @@ html {
 :focus-visible { outline: 3px solid #2362a4; outline-offset: 4px; }
 .price { font-size: clamp(1.35rem, 2.45cqw, 3rem); font-weight: 780; letter-spacing: -.04em; }
 
+/* Keep the content in place as the sticky header shrinks. */
+.site-header.is-compact {
+    padding-block: .3125cqw;
+    margin-bottom: 1.375cqw;
+}
+
+@media (max-width: 767px) {
+    .site-header.is-compact {
+        padding-block: .375rem;
+        margin-bottom: 1.375rem;
+    }
+
+    .site-header.is-compact nav { margin-top: .375rem; }
+}
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    padding: 2cqw 0 0 3cqw;
+    letter-spacing: -.04em;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 8cqw;
+    background: var(--color-signal);
+    z-index: -1;
+}
+
+.hero h1 {
+    margin-left: -.045em;
+    font-weight: 850;
+    font-size: 15cqw;
+    letter-spacing: -.04em;
+    line-height: 1;
+}
+
+.hero-description {
+    margin-top: 1.6cqw;
+    max-width: 11em;
+    font-size: 2.8cqw;
+    font-weight: 620;
+    line-height: 1.1;
+    letter-spacing: -.035em;
+}
+
+.hero img {
+    position: absolute;
+    width: 64%;
+    bottom: 0;
+    right: 1%;
+}
+
+.hero-actions {
+    display: grid;
+    justify-items: start;
+    gap: 1.5cqw;
+    margin-top: 10cqw;
+    font-size: max(1rem, 1.8cqw);
+    padding-bottom: 1cqw;
+}
+
+.hero-actions a { margin: 0; }
+.hero-actions .button { background: black; color: var(--color-paper); }
+.hero-actions .button:hover { color: var(--color-signal); }
+
+@media (max-width: 767px) {
+    .hero { padding: 3cqw 0 0; }
+    .hero::before { bottom: auto; height: 85cqw; }
+    .hero h1 { font-size: 29cqw; text-align: center; }
+    .hero-description {
+        font-size: 5.3cqw;
+        max-width: 17em;
+        margin: 2cqw auto 0;
+        text-align: center;
+        text-wrap: balance;
+    }
+    .hero img { position: relative; width: 96%; right: auto; margin: 4cqw auto 0; }
+    .hero-actions { margin-top: 5cqw; gap: 4cqw; justify-items: center; font-size: 1.15rem; }
+    .hero-actions .button { width: 100%; text-align: center; }
+}
+
 section, footer {
     font-size: clamp(1rem, 1.56cqw, 1.45rem);
     line-height: 1.4;
@@ -122,6 +205,17 @@ summary:hover, .story:hover h3, article a:hover h3, footer a:hover {
 :is(.trailer, .story-modal) .splide__arrow { width: 44px; height: 44px; background: var(--color-paper); opacity: .95; }
 :is(.trailer, .story-modal) .splide__arrow:hover, :is(.trailer, .story-modal) .splide__pagination__page.is-active { background: var(--color-signal); }
 :is(.trailer, .story-modal) .splide__pagination__page { box-shadow: 0 0 0 1px #0008; opacity: 1; }
+@media (max-width: 767px) {
+    :is(.splide__arrow, .device-controls button) { scale: calc(2 / 3); }
+    .splide__arrow { transform-origin: center top; }
+
+    /* Сохраняем область нажатия 44 × 44 px после уменьшения кнопки. */
+    :is(.splide__arrow, .device-controls button)::before {
+        content: "";
+        position: absolute;
+        inset: -11px;
+    }
+}
 @media (min-width: 768px) {
     .range .duo > div { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
 }
@@ -217,6 +311,13 @@ footer a { display: table; padding: .35em 0; }
 
 @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
+    .site-header { transition: padding-block .25s ease, margin-bottom .25s ease; }
+    .site-header nav { transition: margin-top .25s ease; }
+    .hero::before {
+        transform-origin: top;
+        animation: hero-fill 1s ease 1.5s backwards;
+    }
+    @keyframes hero-fill { from { transform: scaleY(0); } }
     .button { transition: background-color .18s, color .18s; }
     details[open] p { animation: reveal .25s ease-out; }
     @keyframes reveal { from { opacity: .4; transform: translateY(-.3em); } }

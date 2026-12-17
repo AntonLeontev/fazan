@@ -79,7 +79,7 @@
     <div>
         <h2 id="device-title">Как устроен «Фазан»</h2>
         <div class="device-map">
-            <img src="/images/fazan-device.webp" alt="Схема полноприводного «Фазана» с двумя батареями" width="1536"
+            <img src="{{ Vite::asset('resources/images/fazan-device.webp') }}" alt="Схема полноприводного «Фазана» с двумя батареями" width="1536"
                  height="1024" loading="lazy">
             @foreach ($parts as $part)
                 <button type="button" class="device-marker" aria-label="{{ $loop->iteration }}. {{ $part['title'] }}"
@@ -107,7 +107,7 @@
                 <ul class="splide__list">
                     @foreach ($parts as $part)
                         <li class="splide__slide">
-                            <img src="/images/{{ $part['photo'] }}.jpg" alt="{{ $part['alt'] }}" width="800"
+                            <img src="{{ Vite::asset("resources/images/{$part['photo']}.webp") }}" alt="{{ $part['alt'] }}" width="800"
                                  height="600" loading="lazy">
                             <h3>{{ $part['title'] }}</h3>
                             <p>{{ $part['text'] }}</p>

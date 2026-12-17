@@ -26,6 +26,7 @@ content/              # материалы продукта, не код
 database/             # миграции, фабрики, сидеры
 public/               # точка входа index.php
 resources/            # Blade, CSS, JS
+  images/             # WebP-изображения сайта и постеры видео, подключаемые через Vite::asset()
 routes/               # web.php и console.php
 tests/                # Feature и Unit, PHPUnit
 vendor/               # зависимости Composer

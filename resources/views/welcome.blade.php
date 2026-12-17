@@ -20,43 +20,33 @@
     {{-- Для публикации фотографий из архива Telegram нужны согласие авторов и полноразмерные оригиналы. --}}
     <div class="@container mx-auto w-[92%] max-w-[clamp(60rem,148svh,108rem)] md:w-[94%]">
         <header
-                class="bg-paper sticky top-0 z-30 flex flex-wrap items-center justify-between border-b py-3 text-sm font-semibold tracking-[-0.04em] md:py-[1cqw] md:text-[max(0.875rem,1.65cqw)]">
-            <a href="/" class="text-3xl font-[830] leading-none tracking-[-0.035em] md:text-[3.5cqw]">Фазан</a>
+                class="site-header bg-paper sticky top-0 z-30 flex flex-wrap items-center justify-between border-b py-3 text-sm font-semibold tracking-[-0.04em] md:py-[1cqw] md:text-[max(0.875rem,1.65cqw)]">
+            <a href="/" aria-label="Фазан — на главную" class="text-3xl md:text-[3.5cqw]">
+                <svg aria-hidden="true" viewBox="0 0 40 40" width="1em" height="1em" fill="currentColor">
+                    <path d="M0 0h40l-3 8H24v6h11l-3 8h-8v18l-8-7V8H3Z"/>
+                </svg>
+            </a>
             <nav aria-label="Основное меню"
                  class="order-last mt-4 flex w-full justify-between text-[clamp(0.75rem,3.8cqw,1rem)] md:order-none md:mt-0 md:w-auto md:gap-[4cqw] md:text-[max(0.875rem,1.55cqw)] [&_a:hover]:underline">
                 <a href="#device">Устройство</a>
                 <a href="#stories">Поездки</a>
-                <a href="#workshop">Мастерская</a>
+                <a href="#workshop">Производство</a>
                 <a href="#buy">Как купить</a>
             </nav>
             <a href="#builder" class="hover:underline">Собрать свой <span aria-hidden="true">↗</span></a>
         </header>
 
-        <main class="pt-[5cqw] md:pt-[1.2cqw]">
-            <h1
-                class="relative z-10 -ml-[0.045em] text-[12.5cqw] font-[830] leading-[0.93] tracking-[-0.035em] md:text-[11.3cqw]">
-                Электромопед
-                <span class="block pl-[30%]">«Фазан»</span>
-            </h1>
-            <div class="-mt-[3.7cqw] grid md:grid-cols-[26%_74%]">
-                <img src="{{ asset('images/fazan-yellow.jpg') }}"
-                     alt="Жёлтый «Фазан» с двумя батареями и сумкой на багажнике на загородной дороге" width="800"
-                     height="600" fetchpriority="high"
-                     class="contrast-90 saturate-90 w-full object-cover object-[50%_45%] brightness-110 md:col-start-2 md:row-start-1 md:aspect-[1.64]">
-                <div
-                     class="flex flex-col items-start gap-5 py-6 md:col-start-1 md:row-start-1 md:justify-end md:gap-[2cqw] md:pb-[4cqw] md:pr-[2cqw] md:pt-0">
-                    <p class="max-w-[19em] text-2xl font-semibold leading-[1.16] tracking-[-0.045em] md:text-[2.38cqw]">
-                        На работу, за город и&nbsp;в&nbsp;путешествие.
-                    </p>
-                    <p class="price">от {{ number_format($standardPrice, 0, ',', ' ') }} ₽</p>
-                    <a href="#builder"
-                       class="bg-signal hover:text-signal flex w-full items-center justify-center gap-[0.35em] py-[0.85em] text-xl font-bold leading-tight tracking-[-0.045em] hover:bg-black md:text-[1.85cqw]">
-                        Собрать свой Фазан <span aria-hidden="true">↗</span>
-                    </a>
-                    <a href="#stories"
-                       class="underline-offset-6 hover:decoration-signal text-lg font-medium tracking-[-0.04em] underline md:text-[1.75cqw]">
-                        Посмотреть в деле <span aria-hidden="true">↗</span>
-                    </a>
+        <main>
+            <div class="hero">
+                <h1 aria-label="Электромопед «Фазан»">Фазан</h1>
+                <p class="hero-description">Электромопед на&nbsp;работу, за&nbsp;город и&nbsp;в&nbsp;путешествие.</p>
+                <img src="{{ Vite::asset('resources/images/fazan-device.webp') }}" alt="Оливковый «Фазан» с сумкой на багажнике, вид сбоку"
+                     width="1536" height="1024" fetchpriority="high">
+                <div class="hero-actions">
+                    {{-- <p class="price">от {{ number_format($standardPrice, 0, ',', ' ') }} ₽</p> --}}
+                    <p class="price"></p>
+                    <a href="#builder" class="button">Собрать свой Фазан <span aria-hidden="true">↗</span></a>
+                    <a href="#stories" class="link">Посмотреть в деле <span aria-hidden="true">↓</span></a>
                 </div>
             </div>
 
@@ -65,7 +55,7 @@
                 <div class="trio">
                     @foreach ([['283-1', 'По городу', 'На работу можно ехать с одной батареей. Оставишь вторую дома — мопед станет легче примерно на 6 кг.', 'Подобрать для города'], ['1007-1', 'В путешествие', 'Поставь оба аккумулятора на раму. На багажнике останется место для палатки, спальника и вещей.', 'Подобрать для путешествий'], ['1085-5', 'По хозяйству', 'Одному заказчику нужно было возить веткодробилку. Мы сделали фаркоп и поехали к нему на участок проверять, как тянет мопед.', 'Обсудить свою задачу']] as [$photo, $title, $description, $action])
                         <article>
-                            <img loading="lazy" src="/images/{{ $photo }}.jpg" alt="" width="800"
+                            <img loading="lazy" src="{{ Vite::asset("resources/images/{$photo}.webp") }}" alt="" width="800"
                                  height="600">
                             <h3>{{ $title }}</h3>
                             <p>{{ $description }}</p>
@@ -90,7 +80,7 @@
                             </p>
                         </div>
                         <video controls playsinline preload="none" aria-label="Заезд на одной батарее — 51,7 км"
-                               poster="/videos/range-51.jpg" src="/videos/range-51.mp4"></video>
+                               poster="{{ Vite::asset('resources/images/range-51.webp') }}" src="/videos/range-51.mp4"></video>
                     </div>
                     <div>
                         <div>
@@ -100,7 +90,7 @@
                                 педали. К вечеру осталось 43% заряда.</p>
                         </div>
                         <video controls playsinline preload="none" aria-label="Итоги заезда на двух батареях — 102 км"
-                               poster="/videos/range-102.jpg" src="/videos/range-102.mp4"></video>
+                               poster="{{ Vite::asset('resources/images/range-102.webp') }}" src="/videos/range-102.mp4"></video>
                     </div>
                 </div>
                 <div class="split trailer">
@@ -113,7 +103,7 @@
                             <ul class="splide__list">
                                 @foreach (['Никита рядом с прицепом и поднятой солнечной панелью', 'Мопед с прицепом на обочине трассы', 'Солнечная панель на крышке прицепа', 'Второй мопед внутри прицепа', 'Никита в шлеме на остановке у дороги'] as $description)
                                     <li class="splide__slide">
-                                        <img src="/images/1053-{{ $loop->iteration }}.jpg" loading="lazy"
+                                        <img src="{{ Vite::asset("resources/images/1053-{$loop->iteration}.webp") }}" loading="lazy"
                                              alt="{{ $description }}">
                                     </li>
                                 @endforeach
@@ -163,7 +153,7 @@
                 <h2>Проверено в дороге</h2>
                 <div class="split">
                     <figure>
-                        <img src="/images/308-5.jpg" alt="Запасные аккумуляторы на багажнике" width="800"
+                        <img src="{{ Vite::asset('resources/images/308-5.webp') }}" alt="Запасные аккумуляторы на багажнике" width="800"
                              height="602" loading="lazy">
                         <figcaption>По пути в Москву. Тогда запасные батареи ездили на багажнике.</figcaption>
                     </figure>
@@ -272,7 +262,7 @@
                             3 => 'Сварка рамы в кондукторе',
                             1 => 'Никита у сварочного стола',
                             2 => 'Сварные швы на стыках труб',
-                            'frame-painting.png' => 'Окрашенная рама, багажник и крепления в покрасочной камере',
+                            'frame-painting' => 'Окрашенная рама, багажник и крепления в покрасочной камере',
                         ]">
                         <p>Представь, что ты прокатился на моём «Фазане» и заказал себе такой же. Хочется, чтобы и на твоём мопеде руль оказался на том же расстоянии от седла. А это зависит в том числе от того, под какими углами мы сварили трубы рамы.</p>
                         <p>Когда мы перешли от прототипа к серии, для сварочного стола сделали кондуктор. Это приспособление, в котором у каждой трубы своё место. Укладываем весь комплект, зажимаем трубы и только потом начинаем варить. Пока свариваем один стык, зажимы удерживают остальные детали.</p>
@@ -324,7 +314,7 @@
                     <a class="link" href="{{ $channel }}/209">Как менялась рама ↗</a>
                     <a class="link" href="https://www.youtube.com/watch?v=AIxQNSC7th4">О разработке на YouTube ↗</a>
                 </div>
-                <img src="/images/1586-1.jpg" alt="Никита с «Фазаном» в Приэльбрусье" width="800" height="600"
+                <img src="{{ Vite::asset('resources/images/1586-1.webp') }}" alt="Никита с «Фазаном» в Приэльбрусье" width="800" height="600"
                      loading="lazy">
             </section>
 
@@ -334,7 +324,7 @@
                     @foreach ([['283-1', 'Голубой «Супер Люкс»', 'Первая партия', '283'], ['517-1', 'Жёлтый «Фазан»', 'Вторая партия', '517'], ['1642-1', 'Чёрный № 22', 'Полный привод', '1642']] as [$photo, $title, $description, $post])
                         <article>
                             <a href="{{ $channel }}/{{ $post }}">
-                                <img src="/images/{{ $photo }}.jpg" alt="{{ $title }}" width="800"
+                                <img src="{{ Vite::asset("resources/images/{$photo}.webp") }}" alt="{{ $title }}" width="800"
                                      height="600" loading="lazy">
                                 <h3>{{ $title }} ↗</h3>
                             </a>

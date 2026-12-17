@@ -3,7 +3,7 @@
 <a class="{{ $attributes->get('class', 'story') }}" href="{{ $url }}" aria-haspopup="dialog" aria-controls="story-{{ $id }}">
     @if ($cover)
         <figure>
-            <img src="/images/{{ $album ?? $id }}-{{ $cover }}.jpg" alt="{{ $photos[$cover] }}" loading="lazy" width="800" height="600">
+            <img src="{{ Vite::asset('resources/images/'.($album ?? $id)."-{$cover}.webp") }}" alt="{{ $photos[$cover] }}" loading="lazy" width="800" height="600">
             <figcaption>{{ $description }}&nbsp;<span aria-hidden="true">→</span></figcaption>
         </figure>
     @elseif (isset($trigger))
@@ -31,8 +31,9 @@
                 <div class="splide__track">
                     <ul class="splide__list">
                         @foreach ($photos as $number => $caption)
+                            @php($photo = is_int($number) ? ($album ?? $id)."-{$number}" : $number)
                             <li class="splide__slide">
-                                <img src="/images/{{ is_int($number) ? ($album ?? $id).'-'.$number.'.jpg' : $number }}" alt="{{ $caption }}" loading="lazy">
+                                <img src="{{ Vite::asset("resources/images/{$photo}.webp") }}" alt="{{ $caption }}" loading="lazy">
                             </li>
                         @endforeach
                     </ul>
@@ -47,7 +48,7 @@
     @else
         <div class="story-article">
             <a class="story-preview" href="{{ $url }}" target="_blank" rel="noopener">
-                <img src="/images/{{ $id }}.webp" width="1280" height="720" loading="lazy" alt="">
+                <img src="{{ Vite::asset("resources/images/{$id}.webp") }}" width="1280" height="720" loading="lazy" alt="">
                 <span>Смотреть на YouTube ↗</span>
             </a>
             <div class="story-text">{{ $slot }}</div>

@@ -1,6 +1,17 @@
 import './builder';
 import Splide from '@splidejs/splide';
 
+const siteHeader = document.querySelector('.site-header');
+
+if (siteHeader) {
+    function updateHeader() {
+        siteHeader.classList.toggle('is-compact', window.scrollY > 32);
+    }
+
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+}
+
 const trailerGallery = document.querySelector('.trailer .splide');
 
 function mountGallery(element) {
