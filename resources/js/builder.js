@@ -3,6 +3,19 @@ import { configurations } from '../../content/3d/model-manifest.json';
 const builder = document.querySelector('#builder');
 const options = builder.querySelector('#options');
 const discuss = builder.querySelector('#discuss');
+const presets = builder.querySelectorAll('[data-preset]');
+const total = builder.querySelector('output');
+const basePrice = Number(builder.dataset.basePrice);
+const rubles = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 });
+
+// Временные доплаты в рублях до подтверждения прайса мастерской.
+const surcharges = {
+    girder: 15000,
+    motorized: 40000,
+    upper_battery: 35000,
+    platform: 5000,
+    rack_case: 10000,
+};
 const groups = [
     ['girder', 'Вилка', 'Телескопическая', 'Рычажная'],
     ['motorized', 'Привод', 'Задний', 'Полный'],
@@ -12,7 +25,7 @@ const groups = [
 ];
 
 const selected = new Set();
-let version = '';
+let galleryModel = '';
 let viewer;
 let focus;
 
@@ -30,7 +43,12 @@ function assembly() {
     return parts;
 }
 
-function applyPreset(preset) {
+function price(parts) {
+    return groups.reduce((sum, [id]) => sum + (parts.includes(id) ? surcharges[id] : 0), basePrice);
+}
+
+function applyPreset(preset, model = '') {
+    galleryModel = model;
     selected.clear();
     for (const [id] of groups) {
         if (preset.components.includes(id)) selected.add(id);
@@ -40,7 +58,16 @@ function applyPreset(preset) {
 
 function update(target) {
     focus = target;
-    viewer?.show(assembly(), focus);
+    const parts = assembly();
+    viewer?.show(parts, focus);
+    total.textContent = rubles.format(price(parts));
+    let version = galleryModel;
+    presets.forEach(button => {
+        const preset = configurations[button.dataset.preset];
+        const matches = groups.every(([id]) => selected.has(id) === preset.components.includes(id));
+        button.setAttribute('aria-pressed', matches);
+        if (matches && !galleryModel) version = button.dataset.version;
+    });
     options.querySelectorAll('button').forEach(button => {
         button.setAttribute('aria-pressed', selected.has(button.name) === (button.value === 'on'));
     });
@@ -73,14 +100,20 @@ for (const [id, label, off, on] of groups) {
     }
     options.append(field);
 }
+presets.forEach(button => {
+    const preset = configurations[button.dataset.preset];
+    button.dataset.version = button.textContent;
+    const amount = document.createElement('span');
+    amount.textContent = '≈ ' + rubles.format(price(preset.components));
+    button.append(amount);
+    button.addEventListener('click', () => applyPreset(preset));
+});
 applyPreset(configurations.default);
 
-document.querySelectorAll('[data-version]').forEach(link => {
+document.querySelectorAll('a[data-version]').forEach(link => {
     link.addEventListener('click', () => {
-        version = link.dataset.version.replaceAll('«', '„').replaceAll('»', '“');
-        builder.querySelector('#choice').textContent = 'За основу берём «' + version + '»';
-        const awd = ['Максимум', 'Чёрный № 22'].includes(version);
-        applyPreset(configurations[awd ? 'girder-awd' : 'default']);
+        const version = link.dataset.version.replaceAll('«', '„').replaceAll('»', '“');
+        applyPreset(configurations[version === 'Чёрный № 22' ? 'girder-awd' : 'default'], version);
     });
 });
 

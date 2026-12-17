@@ -15,8 +15,7 @@
         $orderUrl = 'https://t.me/Moped_FAZAn';
         $channel = 'https://t.me/FAZA_Temnaya';
         $drawings = 'https://drive.google.com/drive/folders/1xKI0PQo2wRefn07R_AV8Xm8NktNb6-8b?usp=sharing';
-        $standardPrice = '160 000 ₽';
-        $maximumPrice = '260 000 ₽';
+        $standardPrice = 160000;
     @endphp
     {{-- Для публикации фотографий из архива Telegram нужны согласие авторов и полноразмерные оригиналы. --}}
     <div class="@container mx-auto w-[92%] max-w-[clamp(60rem,148svh,108rem)] md:w-[94%]">
@@ -49,7 +48,7 @@
                     <p class="max-w-[19em] text-2xl font-semibold leading-[1.16] tracking-[-0.045em] md:text-[2.38cqw]">
                         На работу, за город и&nbsp;в&nbsp;путешествие.
                     </p>
-                    <p class="price">от {{ $standardPrice }}</p>
+                    <p class="price">от {{ number_format($standardPrice, 0, ',', ' ') }} ₽</p>
                     <a href="#builder"
                        class="bg-signal hover:text-signal flex w-full items-center justify-center gap-[0.35em] py-[0.85em] text-xl font-bold leading-tight tracking-[-0.045em] hover:bg-black md:text-[1.85cqw]">
                         Собрать свой Фазан <span aria-hidden="true">↗</span>
@@ -78,24 +77,7 @@
                 </div>
             </section>
 
-            <section id="device">
-                <h2>Как устроен «Фазан»</h2>
-                <div class="split parts">
-                    <img id="detail-photo" src="/images/633-3.jpg" width="800" height="600" alt="Стальная рама"
-                         loading="lazy">
-                    <div>
-                        @foreach ([['633-3', 'Стальная рама', 'Сами гнём трубы, свариваем раму и красим её в выбранный тобой цвет.'], ['803-7', 'Две батареи', 'Одну батарею ставим внутри рамы, вторую крепим сверху. Обе можно снять.'], ['283-8', 'Багажник', 'Вторую батарею перенесли с багажника на трубу рамы. Теперь вещи можно закрепить прямо за седлом.'], ['1240-5', 'Педальный узел', 'С педалями ты можешь помогать мотору на подъёме. Если крутить их не собираешься, вместо педалей поставим площадку для ног.'], ['415-3', 'Крепление колеса', 'Деталь, которая держит ось заднего колеса, называется дропаутом. Если повредишь её, можно заменить только крепление.'], ['257-6', 'Передняя вилка', 'Можно поставить телескопическую вилку или нашу рычажную. На фото видно, как рычаги соединены с пружиной.']] as [$photo, $part, $description])
-                            <details name="parts" data-photo="/images/{{ $photo }}.jpg"
-                                     @if ($loop->first) open @endif>
-                                <summary>{{ $part }}</summary>
-                                <img class="part-inline" src="/images/{{ $photo }}.jpg"
-                                     alt="{{ $part }}" width="800" height="600" loading="lazy">
-                                <p>{{ $description }}</p>
-                            </details>
-                        @endforeach
-                    </div>
-                </div>
-            </section>
+            <x-device />
 
             <section class="range">
                 <h2>Сколько проедешь на&nbsp;одном заряде?</h2>
@@ -143,31 +125,8 @@
                     высот.</p>
             </section>
 
-            <section id="versions">
+            <section id="builder" data-base-price="{{ $standardPrice }}" class="split dark" tabindex="-1">
                 <h2>Выбери свой «Фазан»</h2>
-                <div class="duo">
-                    <article>
-                        <h3>Стандарт</h3>
-                        <p class="amount">{{ $standardPrice }}</p>
-                        <p>Начни с базовой сборки. Обсудим, сколько батарей взять для твоего маршрута и какую вилку
-                            поставить.</p>
-                        <a class="link" href="https://www.youtube.com/watch?v=JSHVVpnCOXc&amp;t=1703s">О базовой
-                            сборке в видео ↗</a>
-                        <a class="button" href="#builder" data-version="Стандарт">Выбрать Стандарт ↓</a>
-                    </article>
-                    <article>
-                        <h3>Максимум</h3>
-                        <p class="amount">{{ $maximumPrice }}</p>
-                        <p>Полный привод для крутых подъёмов. У «Фазана» № 22 два мотора, заявленная пиковая мощность
-                            2,5 кВт и скорость до 54 км/ч.</p>
-                        <a class="link" href="{{ $channel }}/1642">Подробности о № 22 ↗</a>
-                        <a class="button" href="#builder" data-version="Максимум">Выбрать Максимум ↓</a>
-                    </article>
-                </div>
-            </section>
-
-            <section id="builder" class="split dark" tabindex="-1">
-                <h2>Собери свой «Фазан»</h2>
                 <div class="drawing">
                     <canvas tabindex="0"
                             aria-label="3D-модель «Фазана». Вращай мышью или стрелками клавиатуры."></canvas>
@@ -185,12 +144,18 @@
                             </svg>
                         </button>
                     </div>
+                    <div class="estimate">
+                        <span id="price-label">Примерная цена</span>
+                        <output aria-labelledby="price-label"></output>
+                    </div>
                 </div>
                 <div class="assembly">
-                    <p id="choice" aria-live="polite"></p>
+                    <div class="presets" role="group" aria-label="Готовые комплектации">
+                        <button type="button" data-preset="default">Стандарт</button>
+                        <button type="button" data-preset="girder-awd">Максимум</button>
+                    </div>
                     <div id="options"></div>
                     <a id="discuss" class="button" href="{{ $orderUrl }}">Написать Никите ↗</a>
-                    <a class="link" href="#versions">Сравнить комплектации ↑</a>
                 </div>
             </section>
 

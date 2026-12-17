@@ -50,13 +50,35 @@ document.querySelectorAll('a[aria-controls^="story-"]').forEach((trigger) => {
     });
 });
 
-const detailPhoto = document.querySelector('#detail-photo');
+const device = document.querySelector('#device');
 
-document.querySelectorAll('[data-photo]').forEach((detail) => {
-    detail.addEventListener('toggle', () => {
-        if (detail.open) {
-            detailPhoto.src = detail.dataset.photo;
-            detailPhoto.alt = detail.querySelector('summary').textContent;
-        }
+if (device) {
+    const markers = device.querySelectorAll('.device-marker');
+    const counter = device.querySelector('.device-count');
+    const gallery = new Splide(device.querySelector('.splide'), {
+        start: 2,
+        rewind: true,
+        pagination: false,
+        arrows: false,
+        keyboard: 'focused',
+        live: false,
+        i18n: { carousel: 'Галерея', slide: 'Деталь', slideLabel: '%s из %s' },
     });
-});
+
+    function selectPart(index) {
+        markers.forEach((marker, position) => {
+            marker.setAttribute('aria-pressed', String(position === index));
+        });
+        counter.textContent = String(index + 1).padStart(2, '0');
+        device.querySelector('[role="status"]').textContent = markers[index].getAttribute('aria-label');
+    }
+
+    markers.forEach((marker, index) => {
+        marker.addEventListener('click', () => gallery.go(index));
+    });
+    device.querySelector('.device-prev').addEventListener('click', () => gallery.go('<'));
+    device.querySelector('.device-next').addEventListener('click', () => gallery.go('>'));
+    gallery.on('move', selectPart);
+    gallery.mount();
+    selectPart(gallery.index);
+}
