@@ -1,0 +1,1600 @@
+{
+  "model": "fazan-default.glb",
+  "variant": "Стандарт · V2 · один нижний АКБ, задний привод, BMX, телескопическая вилка",
+  "root": "fazan_root",
+  "units": "m",
+  "coordinates": {
+    "space": "glTF world, right-handed",
+    "up": "+Y",
+    "forward": "+X",
+    "left": "-Z",
+    "origin": "ground at wheelbase midpoint"
+  },
+  "bounds": [
+    [
+      -0.95925,
+      0.0,
+      -0.370645
+    ],
+    [
+      0.95925,
+      1.145703,
+      0.370645
+    ]
+  ],
+  "nodeBounds": {
+    "kickstand_mesh": [
+      [
+        -0.18975,
+        0.000578,
+        -0.154
+      ],
+      [
+        -0.113608,
+        0.28772,
+        0.154
+      ]
+    ],
+    "kickstand": [
+      [
+        -0.18975,
+        0.000578,
+        -0.154
+      ],
+      [
+        -0.113608,
+        0.28772,
+        0.154
+      ]
+    ],
+    "lights_mesh": [
+      [
+        -0.87675,
+        0.69372,
+        -0.05
+      ],
+      [
+        -0.83075,
+        0.73572,
+        0.05
+      ]
+    ],
+    "lights": [
+      [
+        -0.87675,
+        0.69372,
+        -0.05
+      ],
+      [
+        -0.83075,
+        0.73572,
+        0.05
+      ]
+    ],
+    "rear_fender_mesh": [
+      [
+        -0.956255,
+        0.350412,
+        -0.086581
+      ],
+      [
+        -0.332272,
+        0.73772,
+        0.086574
+      ]
+    ],
+    "rear_fender": [
+      [
+        -0.956255,
+        0.350412,
+        -0.086581
+      ],
+      [
+        -0.332272,
+        0.73772,
+        0.086574
+      ]
+    ],
+    "accessories": [
+      [
+        -0.956255,
+        0.000578,
+        -0.154
+      ],
+      [
+        -0.113608,
+        0.73772,
+        0.154
+      ]
+    ],
+    "battery_mesh": [
+      [
+        -0.03475,
+        0.245504,
+        -0.052
+      ],
+      [
+        0.171038,
+        0.588672,
+        0.052
+      ]
+    ],
+    "battery": [
+      [
+        -0.03475,
+        0.245504,
+        -0.052
+      ],
+      [
+        0.171038,
+        0.588672,
+        0.052
+      ]
+    ],
+    "rear_brake_mesh": [
+      [
+        -0.70925,
+        0.25,
+        -0.076464
+      ],
+      [
+        0.51763,
+        1.12872,
+        0.34416
+      ]
+    ],
+    "rear_brake": [
+      [
+        -0.70925,
+        0.25,
+        -0.076464
+      ],
+      [
+        0.51763,
+        1.12872,
+        0.34416
+      ]
+    ],
+    "brakes": [
+      [
+        -0.70925,
+        0.25,
+        -0.076464
+      ],
+      [
+        0.51763,
+        1.12872,
+        0.34416
+      ]
+    ],
+    "chain_loop": [
+      [
+        -0.65083,
+        0.183383,
+        0.0554
+      ],
+      [
+        0.0258,
+        0.400438,
+        0.0646
+      ]
+    ],
+    "chain": [
+      [
+        -0.65083,
+        0.183383,
+        0.0554
+      ],
+      [
+        0.0258,
+        0.400438,
+        0.0646
+      ]
+    ],
+    "crankset_mesh": [
+      [
+        -0.210453,
+        0.221745,
+        -0.107636
+      ],
+      [
+        0.091253,
+        0.408195,
+        0.107636
+      ]
+    ],
+    "crankset": [
+      [
+        -0.210453,
+        0.221745,
+        -0.107636
+      ],
+      [
+        0.091253,
+        0.408195,
+        0.107636
+      ]
+    ],
+    "gears_mesh": [
+      [
+        -0.66425,
+        0.188954,
+        0.04
+      ],
+      [
+        -0.529984,
+        0.405,
+        0.0955
+      ]
+    ],
+    "gears": [
+      [
+        -0.66425,
+        0.188954,
+        0.04
+      ],
+      [
+        -0.529984,
+        0.405,
+        0.0955
+      ]
+    ],
+    "pedals_mesh": [
+      [
+        -0.2551,
+        0.22247,
+        -0.207
+      ],
+      [
+        0.1359,
+        0.40747,
+        0.207
+      ]
+    ],
+    "pedals": [
+      [
+        -0.2551,
+        0.22247,
+        -0.207
+      ],
+      [
+        0.1359,
+        0.40747,
+        0.207
+      ]
+    ],
+    "drivetrain": [
+      [
+        -0.66425,
+        0.183383,
+        -0.207
+      ],
+      [
+        0.1359,
+        0.408195,
+        0.207
+      ]
+    ],
+    "battery_mount_mesh": [
+      [
+        -0.221568,
+        0.224036,
+        -0.0272
+      ],
+      [
+        0.206897,
+        0.752372,
+        0.0272
+      ]
+    ],
+    "battery_mount": [
+      [
+        -0.221568,
+        0.224036,
+        -0.0272
+      ],
+      [
+        0.206897,
+        0.752372,
+        0.0272
+      ]
+    ],
+    "bottom_bracket_mesh": [
+      [
+        -0.124001,
+        0.244879,
+        -0.034
+      ],
+      [
+        -0.036542,
+        0.355561,
+        0.034
+      ]
+    ],
+    "bottom_bracket": [
+      [
+        -0.124001,
+        0.244879,
+        -0.034
+      ],
+      [
+        -0.036542,
+        0.355561,
+        0.034
+      ]
+    ],
+    "controller_mesh": [
+      [
+        -0.318297,
+        0.408161,
+        -0.039
+      ],
+      [
+        -0.120302,
+        0.617262,
+        0.04195
+      ]
+    ],
+    "controller": [
+      [
+        -0.318297,
+        0.408161,
+        -0.039
+      ],
+      [
+        -0.120302,
+        0.617262,
+        0.04195
+      ]
+    ],
+    "dropouts_mesh": [
+      [
+        -0.645294,
+        0.310734,
+        -0.075
+      ],
+      [
+        -0.524487,
+        0.414589,
+        0.075
+      ]
+    ],
+    "dropouts": [
+      [
+        -0.645294,
+        0.310734,
+        -0.075
+      ],
+      [
+        -0.524487,
+        0.414589,
+        0.075
+      ]
+    ],
+    "frame_main_mesh": [
+      [
+        -0.630458,
+        0.202254,
+        -0.09917
+      ],
+      [
+        0.416533,
+        0.888434,
+        0.09917
+      ]
+    ],
+    "frame_main": [
+      [
+        -0.630458,
+        0.202254,
+        -0.09917
+      ],
+      [
+        0.416533,
+        0.888434,
+        0.09917
+      ]
+    ],
+    "rear_rack_mesh": [
+      [
+        -0.857502,
+        0.398633,
+        -0.094729
+      ],
+      [
+        -0.281215,
+        0.746002,
+        0.094729
+      ]
+    ],
+    "rear_rack": [
+      [
+        -0.857502,
+        0.398633,
+        -0.094729
+      ],
+      [
+        -0.281215,
+        0.746002,
+        0.094729
+      ]
+    ],
+    "frame": [
+      [
+        -0.857502,
+        0.202254,
+        -0.09917
+      ],
+      [
+        0.416533,
+        0.888434,
+        0.09917
+      ]
+    ],
+    "hub_motor_mesh": [
+      [
+        -0.69325,
+        0.266,
+        -0.089
+      ],
+      [
+        -0.52525,
+        0.434,
+        0.089
+      ]
+    ],
+    "hub_motor": [
+      [
+        -0.69325,
+        0.266,
+        -0.089
+      ],
+      [
+        -0.52525,
+        0.434,
+        0.089
+      ]
+    ],
+    "rear_rim": [
+      [
+        -0.90625,
+        0.053,
+        -0.026
+      ],
+      [
+        -0.31225,
+        0.647,
+        0.026
+      ]
+    ],
+    "rear_spokes_mesh": [
+      [
+        -0.88691,
+        0.07234,
+        -0.036535
+      ],
+      [
+        -0.33159,
+        0.62766,
+        0.036535
+      ]
+    ],
+    "rear_spokes": [
+      [
+        -0.88691,
+        0.07234,
+        -0.036535
+      ],
+      [
+        -0.33159,
+        0.62766,
+        0.036535
+      ]
+    ],
+    "rear_tire": [
+      [
+        -0.95925,
+        0.0,
+        -0.037
+      ],
+      [
+        -0.25925,
+        0.7,
+        0.037
+      ]
+    ],
+    "rear_wheel": [
+      [
+        -0.95925,
+        0.0,
+        -0.089
+      ],
+      [
+        -0.25925,
+        0.7,
+        0.089
+      ]
+    ],
+    "clamp": [
+      [
+        -0.35475,
+        0.87772,
+        -0.04
+      ],
+      [
+        -0.32075,
+        0.91172,
+        0.04
+      ]
+    ],
+    "rails": [
+      [
+        -0.424654,
+        0.886776,
+        0.015097
+      ],
+      [
+        -0.229164,
+        0.924226,
+        0.062506
+      ]
+    ],
+    "rails.001": [
+      [
+        -0.424804,
+        0.886819,
+        -0.062343
+      ],
+      [
+        -0.229215,
+        0.924063,
+        -0.015025
+      ]
+    ],
+    "saddle": [
+      [
+        -0.46575,
+        0.89772,
+        -0.102
+      ],
+      [
+        -0.19575,
+        0.97072,
+        0.102
+      ]
+    ],
+    "seatpost_mesh": [
+      [
+        -0.352291,
+        0.739508,
+        -0.025981
+      ],
+      [
+        -0.262078,
+        0.902976,
+        0.025981
+      ]
+    ],
+    "seatpost": [
+      [
+        -0.352291,
+        0.739508,
+        -0.025981
+      ],
+      [
+        -0.262078,
+        0.902976,
+        0.025981
+      ]
+    ],
+    "seating": [
+      [
+        -0.46575,
+        0.739508,
+        -0.102
+      ],
+      [
+        -0.19575,
+        0.97072,
+        0.102
+      ]
+    ],
+    "front_brake_mesh": [
+      [
+        0.38825,
+        0.25,
+        -0.34416
+      ],
+      [
+        0.70925,
+        1.12872,
+        -0.035234
+      ]
+    ],
+    "front_brake": [
+      [
+        0.38825,
+        0.25,
+        -0.34416
+      ],
+      [
+        0.70925,
+        1.12872,
+        -0.035234
+      ]
+    ],
+    "front_fender_mesh": [
+      [
+        0.251656,
+        0.350302,
+        -0.071591
+      ],
+      [
+        0.798269,
+        0.716906,
+        0.071591
+      ]
+    ],
+    "front_fender": [
+      [
+        0.251656,
+        0.350302,
+        -0.071591
+      ],
+      [
+        0.798269,
+        0.716906,
+        0.071591
+      ]
+    ],
+    "front_hub_mesh": [
+      [
+        0.58425,
+        0.325,
+        -0.075
+      ],
+      [
+        0.63425,
+        0.375,
+        0.075
+      ]
+    ],
+    "front_hub": [
+      [
+        0.58425,
+        0.325,
+        -0.075
+      ],
+      [
+        0.63425,
+        0.375,
+        0.075
+      ]
+    ],
+    "front_rim": [
+      [
+        0.31225,
+        0.053,
+        -0.026
+      ],
+      [
+        0.90625,
+        0.647,
+        0.026
+      ]
+    ],
+    "front_spokes_mesh": [
+      [
+        0.33193,
+        0.07268,
+        -0.039329
+      ],
+      [
+        0.88657,
+        0.62732,
+        0.039329
+      ]
+    ],
+    "front_spokes": [
+      [
+        0.33193,
+        0.07268,
+        -0.039329
+      ],
+      [
+        0.88657,
+        0.62732,
+        0.039329
+      ]
+    ],
+    "front_tire": [
+      [
+        0.25925,
+        0.0,
+        -0.037
+      ],
+      [
+        0.95925,
+        0.7,
+        0.037
+      ]
+    ],
+    "front_wheel": [
+      [
+        0.25925,
+        0.0,
+        -0.075
+      ],
+      [
+        0.95925,
+        0.7,
+        0.075
+      ]
+    ],
+    "headlight_mesh": [
+      [
+        0.440572,
+        0.72122,
+        -0.06848
+      ],
+      [
+        0.55025,
+        0.81222,
+        0.068488
+      ]
+    ],
+    "headlight": [
+      [
+        0.440572,
+        0.72122,
+        -0.06848
+      ],
+      [
+        0.55025,
+        0.81222,
+        0.068488
+      ]
+    ],
+    "bar_clamp": [
+      [
+        0.35425,
+        0.91972,
+        -0.03
+      ],
+      [
+        0.40025,
+        0.96572,
+        0.03
+      ]
+    ],
+    "brace": [
+      [
+        0.38525,
+        1.05672,
+        -0.136
+      ],
+      [
+        0.40125,
+        1.07272,
+        0.136
+      ]
+    ],
+    "controls_mesh": [
+      [
+        0.2348,
+        0.734062,
+        -0.231083
+      ],
+      [
+        0.449816,
+        1.145592,
+        0.231083
+      ]
+    ],
+    "controls": [
+      [
+        0.2348,
+        0.734062,
+        -0.231083
+      ],
+      [
+        0.449816,
+        1.145592,
+        0.231083
+      ]
+    ],
+    "grips_mesh": [
+      [
+        0.354431,
+        1.103631,
+        -0.370645
+      ],
+      [
+        0.410132,
+        1.145703,
+        0.370645
+      ]
+    ],
+    "grips": [
+      [
+        0.354431,
+        1.103631,
+        -0.370645
+      ],
+      [
+        0.410132,
+        1.145703,
+        0.370645
+      ]
+    ],
+    "handlebar": [
+      [
+        0.360868,
+        0.931348,
+        -0.369697
+      ],
+      [
+        0.409733,
+        1.139208,
+        0.369683
+      ]
+    ],
+    "stem": [
+      [
+        0.311364,
+        0.921097,
+        -0.022
+      ],
+      [
+        0.380364,
+        0.965097,
+        0.022
+      ]
+    ],
+    "steering": [
+      [
+        0.2348,
+        0.734062,
+        -0.370645
+      ],
+      [
+        0.449816,
+        1.145703,
+        0.370645
+      ]
+    ],
+    "front_fork_mesh": [
+      [
+        0.294584,
+        0.330246,
+        -0.08698
+      ],
+      [
+        0.629004,
+        0.95776,
+        0.08698
+      ]
+    ],
+    "front_fork": [
+      [
+        0.294584,
+        0.330246,
+        -0.08698
+      ],
+      [
+        0.629004,
+        0.95776,
+        0.08698
+      ]
+    ],
+    "suspension": [
+      [
+        0.294584,
+        0.330246,
+        -0.08698
+      ],
+      [
+        0.629004,
+        0.95776,
+        0.08698
+      ]
+    ],
+    "steerer": [
+      [
+        0.2348,
+        0.0,
+        -0.370645
+      ],
+      [
+        0.95925,
+        1.145703,
+        0.370645
+      ]
+    ],
+    "fazan_root": [
+      [
+        -0.95925,
+        0.0,
+        -0.370645
+      ],
+      [
+        0.95925,
+        1.145703,
+        0.370645
+      ]
+    ]
+  },
+  "triangles": 76110,
+  "bytes": 2128164,
+  "materials": [
+    "mat_rubber",
+    "mat_metal",
+    "mat_plastic",
+    "mat_red",
+    "mat_seat",
+    "mat_frame",
+    "mat_glass"
+  ],
+  "primitives": 70,
+  "requiredExtensions": [],
+  "groups": {
+    "frame": {
+      "objects": [
+        "frame"
+      ],
+      "anchor": "anchor_frame",
+      "position": [
+        0.13525,
+        0.72272,
+        0.022
+      ],
+      "bounds": {
+        "min": [
+          -0.857502,
+          0.202254,
+          -0.09917
+        ],
+        "max": [
+          0.416533,
+          0.888434,
+          0.09917
+        ]
+      }
+    },
+    "motor": {
+      "objects": [
+        "hub_motor"
+      ],
+      "anchor": "anchor_motor",
+      "position": [
+        -0.60925,
+        0.34972,
+        0.077
+      ],
+      "bounds": {
+        "min": [
+          -0.69325,
+          0.266,
+          -0.089
+        ],
+        "max": [
+          -0.52525,
+          0.434,
+          0.089
+        ]
+      }
+    },
+    "battery": {
+      "objects": [
+        "battery",
+        "battery_mount"
+      ],
+      "anchor": "anchor_battery",
+      "position": [
+        0.04525,
+        0.44272,
+        0.055
+      ],
+      "bounds": {
+        "min": [
+          -0.221568,
+          0.224036,
+          -0.052
+        ],
+        "max": [
+          0.206897,
+          0.752372,
+          0.052
+        ]
+      }
+    },
+    "wheels": {
+      "objects": [
+        "front_wheel",
+        "rear_wheel"
+      ],
+      "anchor": "anchor_wheels",
+      "position": [
+        0.03325,
+        0.34972,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -0.95925,
+          0.0,
+          -0.089
+        ],
+        "max": [
+          0.95925,
+          0.7,
+          0.089
+        ]
+      }
+    },
+    "front_wheel": {
+      "objects": [
+        "front_wheel"
+      ],
+      "anchor": "anchor_front_wheel",
+      "position": [
+        0.60925,
+        0.34972,
+        0.04
+      ],
+      "bounds": {
+        "min": [
+          0.25925,
+          0.0,
+          -0.075
+        ],
+        "max": [
+          0.95925,
+          0.7,
+          0.075
+        ]
+      }
+    },
+    "rear_wheel": {
+      "objects": [
+        "rear_wheel"
+      ],
+      "anchor": "anchor_rear_wheel",
+      "position": [
+        -0.60925,
+        0.34972,
+        0.042
+      ],
+      "bounds": {
+        "min": [
+          -0.95925,
+          0.0,
+          -0.089
+        ],
+        "max": [
+          -0.25925,
+          0.7,
+          0.089
+        ]
+      }
+    },
+    "fork": {
+      "objects": [
+        "front_fork"
+      ],
+      "anchor": "anchor_fork",
+      "position": [
+        0.49925,
+        0.60572,
+        0.088
+      ],
+      "bounds": {
+        "min": [
+          0.294584,
+          0.330246,
+          -0.08698
+        ],
+        "max": [
+          0.629004,
+          0.95776,
+          0.08698
+        ]
+      }
+    },
+    "brakes": {
+      "objects": [
+        "front_brake",
+        "rear_brake"
+      ],
+      "anchor": "anchor_brakes",
+      "position": [
+        0.54625,
+        0.41872,
+        -0.08
+      ],
+      "bounds": {
+        "min": [
+          -0.70925,
+          0.25,
+          -0.34416
+        ],
+        "max": [
+          0.70925,
+          1.12872,
+          0.34416
+        ]
+      }
+    },
+    "front_brake": {
+      "objects": [
+        "front_brake"
+      ],
+      "anchor": "anchor_front_brake",
+      "position": [
+        0.53825,
+        0.41972,
+        -0.079
+      ],
+      "bounds": {
+        "min": [
+          0.38825,
+          0.25,
+          -0.34416
+        ],
+        "max": [
+          0.70925,
+          1.12872,
+          -0.035234
+        ]
+      }
+    },
+    "rear_brake": {
+      "objects": [
+        "rear_brake"
+      ],
+      "anchor": "anchor_rear_brake",
+      "position": [
+        -0.54375,
+        0.43072,
+        -0.08
+      ],
+      "bounds": {
+        "min": [
+          -0.70925,
+          0.25,
+          -0.076464
+        ],
+        "max": [
+          0.51763,
+          1.12872,
+          0.34416
+        ]
+      }
+    },
+    "seat": {
+      "objects": [
+        "seating"
+      ],
+      "anchor": "anchor_seat",
+      "position": [
+        -0.35375,
+        0.96372,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -0.46575,
+          0.739508,
+          -0.102
+        ],
+        "max": [
+          -0.19575,
+          0.97072,
+          0.102
+        ]
+      }
+    },
+    "rack": {
+      "objects": [
+        "rear_rack"
+      ],
+      "anchor": "anchor_rack",
+      "position": [
+        -0.65475,
+        0.74572,
+        0.067
+      ],
+      "bounds": {
+        "min": [
+          -0.857502,
+          0.398633,
+          -0.094729
+        ],
+        "max": [
+          -0.281215,
+          0.746002,
+          0.094729
+        ]
+      }
+    },
+    "drivetrain": {
+      "objects": [
+        "drivetrain",
+        "bottom_bracket"
+      ],
+      "anchor": "anchor_drivetrain",
+      "position": [
+        -0.06075,
+        0.31572,
+        0.092
+      ],
+      "bounds": {
+        "min": [
+          -0.66425,
+          0.183383,
+          -0.207
+        ],
+        "max": [
+          0.1359,
+          0.408195,
+          0.207
+        ]
+      }
+    },
+    "handlebar": {
+      "objects": [
+        "steering"
+      ],
+      "anchor": "anchor_handlebar",
+      "position": [
+        0.38625,
+        1.11872,
+        0.025
+      ],
+      "bounds": {
+        "min": [
+          0.2348,
+          0.734062,
+          -0.370645
+        ],
+        "max": [
+          0.449816,
+          1.145703,
+          0.370645
+        ]
+      }
+    }
+  },
+  "pivots": {
+    "front_wheel": {
+      "position": [
+        0.609250009059906,
+        0.3499999940395355,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "rear_wheel": {
+      "position": [
+        -0.609250009059906,
+        0.3499999940395355,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "steerer": {
+      "position": [
+        0.3932499885559082,
+        0.7497199773788452,
+        0
+      ],
+      "axis": [
+        -0.389935,
+        0.920842,
+        0
+      ]
+    }
+  },
+  "components": [
+    {
+      "id": "base",
+      "name": "Общая сборка V2",
+      "category": "Base",
+      "mount": null,
+      "glb": "fazan-base.glb",
+      "root": "fazan_root",
+      "sharedAnchors": [],
+      "compatibility": [
+        "default",
+        "tour",
+        "girder-pedals",
+        "girder-awd",
+        "girder-platform"
+      ],
+      "dependencies": [],
+      "anchors": [
+        "anchor_battery",
+        "anchor_drivetrain",
+        "anchor_frame",
+        "anchor_motor",
+        "anchor_rack",
+        "anchor_rear_brake",
+        "anchor_rear_wheel",
+        "anchor_seat",
+        "anchor_wheels"
+      ],
+      "default": true
+    },
+    {
+      "id": "telescopic",
+      "name": "Телескопическая вилка",
+      "category": "Variants",
+      "mount": "mount_fork",
+      "glb": "fazan-telescopic.glb",
+      "root": "telescopic",
+      "sharedAnchors": [],
+      "compatibility": [
+        "default",
+        "tour"
+      ],
+      "dependencies": [
+        "base"
+      ],
+      "anchors": [
+        "anchor_brakes",
+        "anchor_fork",
+        "anchor_front_brake",
+        "anchor_front_wheel",
+        "anchor_handlebar"
+      ],
+      "default": true
+    },
+    {
+      "id": "standard",
+      "name": "Обычная ступица и спицы",
+      "category": "Variants",
+      "mount": "mount_wheel",
+      "glb": "fazan-standard.glb",
+      "root": "standard",
+      "sharedAnchors": [
+        "anchor_front_wheel"
+      ],
+      "compatibility": [
+        "default",
+        "tour"
+      ],
+      "dependencies": [
+        "base",
+        "telescopic"
+      ],
+      "anchors": [],
+      "default": true
+    },
+    {
+      "id": "pedal_drive",
+      "name": "Педальный привод",
+      "category": "Variants",
+      "mount": "mount_feet",
+      "glb": "fazan-pedal_drive.glb",
+      "root": "pedal_drive",
+      "sharedAnchors": [
+        "anchor_drivetrain"
+      ],
+      "compatibility": [
+        "default",
+        "tour",
+        "girder-pedals",
+        "girder-awd"
+      ],
+      "dependencies": [
+        "base"
+      ],
+      "anchors": [],
+      "default": true
+    },
+    {
+      "id": "platform",
+      "name": "Решётчатая площадка",
+      "category": "Variants",
+      "mount": "mount_feet",
+      "glb": "fazan-platform.glb",
+      "root": "platform",
+      "requiredExtensions": [
+        "KHR_mesh_quantization"
+      ],
+      "sharedAnchors": [
+        "anchor_drivetrain"
+      ],
+      "compatibility": [
+        "girder-platform"
+      ],
+      "dependencies": [
+        "base"
+      ],
+      "anchors": [
+        "anchor_platform"
+      ],
+      "default": false
+    },
+    {
+      "id": "girder",
+      "name": "Рычажная вилка гирдер",
+      "category": "Variants",
+      "mount": "mount_fork",
+      "glb": "fazan-girder.glb",
+      "root": "girder",
+      "sharedAnchors": [],
+      "compatibility": [
+        "girder-pedals",
+        "girder-awd",
+        "girder-platform"
+      ],
+      "dependencies": [
+        "base"
+      ],
+      "anchors": [
+        "anchor_girder_brakes",
+        "anchor_girder_fork",
+        "anchor_girder_front_brake",
+        "anchor_girder_front_wheel",
+        "anchor_girder_handlebar",
+        "anchor_shock"
+      ],
+      "default": false
+    },
+    {
+      "id": "girder_standard",
+      "name": "Обычная ступица и спицы гирдера",
+      "category": "Variants",
+      "mount": "mount_girder_wheel",
+      "glb": "fazan-girder_standard.glb",
+      "root": "girder_standard",
+      "sharedAnchors": [
+        "anchor_girder_front_wheel"
+      ],
+      "compatibility": [
+        "girder-pedals",
+        "girder-platform"
+      ],
+      "dependencies": [
+        "base",
+        "girder"
+      ],
+      "anchors": [],
+      "default": false
+    },
+    {
+      "id": "motorized",
+      "name": "Переднее мотор-колесо",
+      "category": "Variants",
+      "mount": "mount_girder_wheel",
+      "glb": "fazan-motorized.glb",
+      "root": "motorized",
+      "sharedAnchors": [
+        "anchor_girder_front_wheel"
+      ],
+      "compatibility": [
+        "girder-awd"
+      ],
+      "dependencies": [
+        "base",
+        "girder"
+      ],
+      "anchors": [
+        "anchor_front_motor"
+      ],
+      "default": false
+    },
+    {
+      "id": "upper_battery",
+      "name": "Верхний аккумулятор",
+      "category": "Accessories",
+      "mount": "mount_battery",
+      "glb": "fazan-upper_battery.glb",
+      "root": "upper_battery",
+      "sharedAnchors": [],
+      "compatibility": [
+        "girder-pedals",
+        "girder-awd",
+        "girder-platform"
+      ],
+      "dependencies": [
+        "base"
+      ],
+      "anchors": [
+        "anchor_upper_battery"
+      ],
+      "default": false
+    },
+    {
+      "id": "rack_case",
+      "name": "Кейс на багажнике",
+      "category": "Accessories",
+      "mount": "mount_case",
+      "glb": "fazan-rack_case.glb",
+      "root": "rack_case",
+      "sharedAnchors": [
+        "anchor_rack"
+      ],
+      "compatibility": [
+        "tour",
+        "girder-pedals",
+        "girder-awd"
+      ],
+      "dependencies": [
+        "base"
+      ],
+      "anchors": [
+        "anchor_case"
+      ],
+      "default": false
+    }
+  ],
+  "configurations": {
+    "default": {
+      "components": [
+        "base",
+        "telescopic",
+        "standard",
+        "pedal_drive"
+      ],
+      "reference": "photo_2026-01-15_16-53-20.jpg",
+      "preview": "../previews/default.png"
+    },
+    "tour": {
+      "components": [
+        "base",
+        "telescopic",
+        "standard",
+        "pedal_drive",
+        "rack_case"
+      ],
+      "reference": "photo_2026-07-30_15-01-12.jpg",
+      "preview": "../previews/tour.png"
+    },
+    "girder-pedals": {
+      "components": [
+        "base",
+        "girder",
+        "girder_standard",
+        "pedal_drive",
+        "upper_battery",
+        "rack_case"
+      ],
+      "reference": "fazan_gallery_06.jpg.webp",
+      "preview": "../previews/girder-pedals.png"
+    },
+    "girder-awd": {
+      "components": [
+        "base",
+        "girder",
+        "motorized",
+        "pedal_drive",
+        "upper_battery",
+        "rack_case"
+      ],
+      "reference": "photo_2026-09-13_16-18-23.jpg",
+      "preview": "../previews/girder-awd.png"
+    },
+    "girder-platform": {
+      "components": [
+        "base",
+        "girder",
+        "girder_standard",
+        "platform",
+        "upper_battery"
+      ],
+      "reference": "fazan_gallery_04.jpg.webp",
+      "preview": "../previews/girder-platform.png"
+    }
+  },
+  "schemaVersion": 3
+}

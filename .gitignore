@@ -29,6 +29,11 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
-content/
+/content/*
+!/content/3d/
+/content/3d/*
+!/content/3d/model-manifest.json
+!/content/3d/fazan-*.glb
+/content/3d/fazan-default.glb
 .ai-factory/RESEARCH.md
 .ai-factory/PLAN.md

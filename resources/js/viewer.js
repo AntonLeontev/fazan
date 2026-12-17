@@ -1,13 +1,36 @@
+import base from '../../content/3d/fazan-base.glb?url';
+import girder from '../../content/3d/fazan-girder.glb?url';
+import girderStandard from '../../content/3d/fazan-girder_standard.glb?url';
+import motorized from '../../content/3d/fazan-motorized.glb?url';
+import pedalDrive from '../../content/3d/fazan-pedal_drive.glb?url';
+import platform from '../../content/3d/fazan-platform.glb?url';
+import rackCase from '../../content/3d/fazan-rack_case.glb?url';
+import standard from '../../content/3d/fazan-standard.glb?url';
+import telescopic from '../../content/3d/fazan-telescopic.glb?url';
+import upperBattery from '../../content/3d/fazan-upper_battery.glb?url';
 import { components } from '../../content/3d/model-manifest.json';
 import { lineArt } from './line-art';
 
-const files = import.meta.glob(['../../content/3d/fazan-*.glb', '!../../content/3d/fazan-default.glb'], { query: '?url', import: 'default', eager: true });
+const partUrls = {
+    'fazan-base.glb': base,
+    'fazan-girder.glb': girder,
+    'fazan-girder_standard.glb': girderStandard,
+    'fazan-motorized.glb': motorized,
+    'fazan-pedal_drive.glb': pedalDrive,
+    'fazan-platform.glb': platform,
+    'fazan-rack_case.glb': rackCase,
+    'fazan-standard.glb': standard,
+    'fazan-telescopic.glb': telescopic,
+    'fazan-upper_battery.glb': upperBattery,
+};
 
 // These GLBs use indexed triangles in one binary chunk. Keep quantized
 // platform vertices in their original format and let WebGL normalize them.
 async function loadPart(gl, part) {
-    const response = await fetch(files['../../content/3d/' + part.glb]);
-    if (!response.ok) throw new Error(part.glb);
+    const url = partUrls[part.glb];
+    if (!url) throw new Error(`Missing model URL for ${part.glb}`);
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Failed to load ${part.glb}: HTTP ${response.status}`);
     const data = await response.arrayBuffer();
     const length = new DataView(data).getUint32(12, true);
     const scene = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 20, length)));
